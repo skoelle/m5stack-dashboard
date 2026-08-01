@@ -4,7 +4,7 @@ Wetter-, Kalender- und MVG-Abfahrten-Dashboard für den M5Stack Core (ESP32),
 gesteuert über die 3 eingebauten Buttons (A, B, C).
 
 Details zu Funktionsumfang, API-Formaten und Design-Entscheidungen stehen in
-`SPEC-final.md` im Space. Umsetzungsschritte stehen in `PLAN.md` und `TODO.md`.
+`SPEC.md` im Space. Umsetzungsschritte stehen in `PLAN.md` und `TODO.md`.
 
 ## Setup
 
