@@ -6,6 +6,11 @@ gesteuert über die 3 eingebauten Buttons (A, B, C).
 Details zu Funktionsumfang, API-Formaten und Design-Entscheidungen stehen in
 `SPEC.md` im Space. Umsetzungsschritte stehen in `PLAN.md` und `TODO.md`.
 
+![Hauptbildschirm](docs/screenshot1.jpg)
+![Abfahrten](docs/screenshot2.jpg)
+![Wetter](docs/screenshot3.jpg)
+![Termine](docs/screenshot4.jpg)
+
 ## Setup
 
 1. PlatformIO CLI installieren:
