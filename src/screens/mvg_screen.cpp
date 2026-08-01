@@ -1,4 +1,5 @@
 #include "mvg_screen.h"
+#include "../../include/text_utils.h"
 #include <M5Stack.h>
 #include "../../include/theme.h"
 #include "../icons/icons.h"
@@ -59,7 +60,7 @@ void renderMvgScreen(bool forceRefresh) {
         M5.Lcd.print(dep.line);
 
         M5.Lcd.setCursor(60, y + 3);
-        M5.Lcd.print(dep.destination.substring(0, 16));
+        M5.Lcd.print(sanitizeGermanText(dep.destination.substring(0, 16)));
 
         M5.Lcd.setCursor(190, y + 3);
         if (dep.cancelled) {
