@@ -14,9 +14,6 @@ WeatherData fetchWeather() {
     data.willRainSoon = doc["willRainSoon"] | false;
 
     JsonObject current = doc["current"];
-    if (deserializeJson(doc, res.body)) { data.valid = false; return data; }
-
-    JsonObject current = doc["current"];
     data.current.temperature = current["temperature"] | 0;
     data.current.symbol = current["symbol"] | "";
     data.current.description = current["description"] | "";
