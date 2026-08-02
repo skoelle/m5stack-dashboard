@@ -5,19 +5,11 @@
 
 WeatherData fetchWeather() {
     WeatherData data;
-
     ApiResult res = httpGet(WEATHER_API_URL);
-    if (!res.success) {
-        data.valid = false;
-        return data;
-    }
+    if (!res.success) { data.valid = false; return data; }
 
     DynamicJsonDocument doc(8192);
-    DeserializationError err = deserializeJson(doc, res.body);
-    if (err) {
-        data.valid = false;
-        return data;
-    }
+    if (deserializeJson(doc, res.body)) { data.valid = false; return data; }
 
     JsonObject current = doc["current"];
     data.current.temperature = current["temperature"] | 0;
@@ -36,20 +28,16 @@ WeatherData fetchWeather() {
         fe.precipitationType = precip["type"] | "";
         data.forecast.push_back(fe);
     }
-
     data.valid = true;
     return data;
 }
 
 bool willRainSoon(const WeatherData &data, int hours) {
     if (!data.valid) return false;
-
     int checked = 0;
     for (const auto &entry : data.forecast) {
         if (checked >= hours) break;
-        if (entry.precipitationType == "rain" && entry.precipitationProbability > 0.0f) {
-            return true;
-        }
+        if (entry.precipitationType == "rain" && entry.precipitationProbability > 0.0f) return true;
         checked++;
     }
     return false;

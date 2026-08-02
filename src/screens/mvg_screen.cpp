@@ -1,7 +1,7 @@
 #include "mvg_screen.h"
-#include "../../include/text_utils.h"
 #include <M5Stack.h>
 #include "../../include/theme.h"
+#include "../../include/text_utils.h"
 #include "../icons/icons.h"
 #include "../api/departures_api.h"
 
@@ -9,7 +9,7 @@ namespace {
     DeparturesData lastData;
     bool ok = false;
     unsigned long lastFetchMs = 0;
-    const unsigned long REFRESH_INTERVAL_MS = 60UL * 1000UL; // 1 minute
+    const unsigned long REFRESH_INTERVAL_MS = 60UL * 1000UL;
 
     void doFetch() {
         DeparturesData d = fetchDepartures();
@@ -20,15 +20,11 @@ namespace {
 }
 
 void updateMvgScreen() {
-    if (lastFetchMs == 0 || millis() - lastFetchMs >= REFRESH_INTERVAL_MS) {
-        doFetch();
-    }
+    if (lastFetchMs == 0 || millis() - lastFetchMs >= REFRESH_INTERVAL_MS) doFetch();
 }
 
 void renderMvgScreen(bool forceRefresh) {
-    if (forceRefresh || lastFetchMs == 0) {
-        doFetch();
-    }
+    if (forceRefresh || lastFetchMs == 0) doFetch();
 
     M5.Lcd.fillScreen(Theme::BG);
     M5.Lcd.setTextColor(Theme::TEXT, Theme::BG);
@@ -44,15 +40,15 @@ void renderMvgScreen(bool forceRefresh) {
         return;
     }
 
+    // Slightly more vertical breathing room per row than the earlier version.
     int y = 38;
-    for (const auto &dep : lastData.departures) {
-        if (y > 215) break;
+    const int rowH = 20;
 
-        if (dep.type == "UBAHN") {
-            Icons::drawUBahnBadge(8, y, 16, 14);
-        } else {
-            Icons::drawSBahnBadge(8, y, 16, 14);
-        }
+    for (const auto &dep : lastData.departures) {
+        if (y > 212) break;
+
+        if (dep.type == "UBAHN") Icons::drawUBahnBadge(8, y, 16, 14);
+        else Icons::drawSBahnBadge(8, y, 16, 14);
 
         M5.Lcd.setTextColor(Theme::TEXT, Theme::BG);
         M5.Lcd.setTextSize(1);
@@ -75,7 +71,7 @@ void renderMvgScreen(bool forceRefresh) {
             }
         }
 
-        y += 18;
+        y += rowH;
     }
 
     M5.Lcd.setTextColor(Theme::TEXT_DIM, Theme::BG);

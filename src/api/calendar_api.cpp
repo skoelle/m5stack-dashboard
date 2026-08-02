@@ -5,19 +5,11 @@
 
 CalendarData fetchCalendar() {
     CalendarData data;
-
     ApiResult res = httpGet(CALENDAR_API_URL);
-    if (!res.success) {
-        data.valid = false;
-        return data;
-    }
+    if (!res.success) { data.valid = false; return data; }
 
     DynamicJsonDocument doc(8192);
-    DeserializationError err = deserializeJson(doc, res.body);
-    if (err) {
-        data.valid = false;
-        return data;
-    }
+    if (deserializeJson(doc, res.body)) { data.valid = false; return data; }
 
     JsonArray events = doc["events"];
     for (JsonObject e : events) {
@@ -30,7 +22,6 @@ CalendarData fetchCalendar() {
         ev.status = e["status"] | "";
         data.events.push_back(ev);
     }
-
     data.valid = true;
     return data;
 }

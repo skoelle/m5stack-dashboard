@@ -5,19 +5,11 @@
 
 DeparturesData fetchDepartures() {
     DeparturesData data;
-
     ApiResult res = httpGet(DEPARTURES_API_URL);
-    if (!res.success) {
-        data.valid = false;
-        return data;
-    }
+    if (!res.success) { data.valid = false; return data; }
 
     DynamicJsonDocument doc(16384);
-    DeserializationError err = deserializeJson(doc, res.body);
-    if (err) {
-        data.valid = false;
-        return data;
-    }
+    if (deserializeJson(doc, res.body)) { data.valid = false; return data; }
 
     JsonArray departures = doc["departures"];
     for (JsonObject d : departures) {
@@ -33,7 +25,6 @@ DeparturesData fetchDepartures() {
         dep.cancelled = d["cancelled"] | false;
         data.departures.push_back(dep);
     }
-
     data.valid = true;
     return data;
 }

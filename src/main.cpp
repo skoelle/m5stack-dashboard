@@ -11,8 +11,7 @@
 namespace {
     ScreenId currentScreen = ScreenId::HOME;
     unsigned long lastInteractionMs = 0;
-    const unsigned long IDLE_TIMEOUT_MS = 5UL * 60UL * 1000UL; // 5 minutes
-
+    const unsigned long IDLE_TIMEOUT_MS = 5UL * 60UL * 1000UL;
     bool wifiConnected = false;
 
     void connectWifi() {
@@ -47,18 +46,10 @@ namespace {
 
     void renderCurrentScreen(bool forceRefresh = false) {
         switch (currentScreen) {
-            case ScreenId::HOME:
-                renderHomeScreen(forceRefresh);
-                break;
-            case ScreenId::WEATHER_DETAIL:
-                renderWeatherDetailScreen(forceRefresh);
-                break;
-            case ScreenId::CALENDAR_DETAIL:
-                renderCalendarDetailScreen(forceRefresh);
-                break;
-            case ScreenId::MVG:
-                renderMvgScreen(forceRefresh);
-                break;
+            case ScreenId::HOME: renderHomeScreen(forceRefresh); break;
+            case ScreenId::WEATHER_DETAIL: renderWeatherDetailScreen(forceRefresh); break;
+            case ScreenId::CALENDAR_DETAIL: renderCalendarDetailScreen(forceRefresh); break;
+            case ScreenId::MVG: renderMvgScreen(forceRefresh); break;
         }
     }
 
@@ -73,9 +64,7 @@ void setup() {
     M5.begin();
     M5.Power.begin();
     M5.Lcd.setBrightness(200);
-
     connectWifi();
-
     lastInteractionMs = millis();
     goToScreen(ScreenId::HOME, true);
 }
@@ -83,38 +72,19 @@ void setup() {
 void loop() {
     M5.update();
 
-    // Button A: toggle between Weather-Detail and Calendar-Detail
     if (M5.BtnA.wasPressed()) {
-        if (currentScreen == ScreenId::WEATHER_DETAIL) {
-            goToScreen(ScreenId::CALENDAR_DETAIL, true);
-        } else {
-            goToScreen(ScreenId::WEATHER_DETAIL, true);
-        }
+        if (currentScreen == ScreenId::WEATHER_DETAIL) goToScreen(ScreenId::CALENDAR_DETAIL, true);
+        else goToScreen(ScreenId::WEATHER_DETAIL, true);
     }
+    if (M5.BtnB.wasPressed()) goToScreen(ScreenId::HOME, true);
+    if (M5.BtnC.wasPressed()) goToScreen(ScreenId::MVG, true);
 
-    // Button B: back to Home
-    if (M5.BtnB.wasPressed()) {
+    if (currentScreen != ScreenId::HOME && millis() - lastInteractionMs >= IDLE_TIMEOUT_MS) {
         goToScreen(ScreenId::HOME, true);
     }
 
-    // Button C: go to MVG departures screen
-    if (M5.BtnC.wasPressed()) {
-        goToScreen(ScreenId::MVG, true);
-    }
-
-    // Idle timeout: jump back to Home after 5 minutes without any button press
-    if (currentScreen != ScreenId::HOME &&
-        millis() - lastInteractionMs >= IDLE_TIMEOUT_MS) {
-        goToScreen(ScreenId::HOME, true);
-    }
-
-    // Background refresh ticks for screens with their own refresh interval
-    if (currentScreen == ScreenId::HOME) {
-        updateHomeScreen();
-    }
-    if (currentScreen == ScreenId::MVG) {
-        updateMvgScreen();
-    }
+    if (currentScreen == ScreenId::HOME) updateHomeScreen();
+    if (currentScreen == ScreenId::MVG) updateMvgScreen();
 
     delay(50);
 }
