@@ -4,8 +4,8 @@
 
 struct Departure {
     String station;
-    String type;      // "UBAHN" or "SBAHN"
-    String icon;       // "U" or "S"
+    String type;
+    String icon;
     String line;
     String destination;
     long timeEpoch = 0;
@@ -19,6 +19,4 @@ struct DeparturesData {
     std::vector<Departure> departures;
 };
 
-// Fetches and parses the departures API. No filtering is applied, all
-// stations and lines are returned as-is, in the order provided by the API.
 DeparturesData fetchDepartures();

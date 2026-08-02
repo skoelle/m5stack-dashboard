@@ -1,6 +1,7 @@
 .pio/
 .vscode/
-.venv-platformio/
 include/secrets.h
 *.o
 *.bin
+
+.venv-platformio/

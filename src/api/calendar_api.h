@@ -16,6 +16,4 @@ struct CalendarData {
     std::vector<CalendarEvent> events;
 };
 
-// Fetches and parses the calendar API (already limited to next 10 events
-// server-side).
 CalendarData fetchCalendar();
