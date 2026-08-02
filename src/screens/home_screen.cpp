@@ -57,7 +57,7 @@ void renderHomeScreen(bool forceRefresh) {
         M5.Lcd.setCursor(90, 65);
         M5.Lcd.print(sanitizeGermanText(lastWeather.current.description));
 
-        if (willRainSoon(lastWeather, 8)) {
+        if (lastWeather.willRainSoon) {
             Icons::drawRainWarning(280, 30);
             M5.Lcd.setTextColor(Theme::ACCENT_RAIN, Theme::BG);
             M5.Lcd.setTextSize(1);

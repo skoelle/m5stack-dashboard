@@ -11,6 +11,11 @@ WeatherData fetchWeather() {
     DynamicJsonDocument doc(8192);
     if (deserializeJson(doc, res.body)) { data.valid = false; return data; }
 
+    data.willRainSoon = doc["willRainSoon"] | false;
+
+    JsonObject current = doc["current"];
+    if (deserializeJson(doc, res.body)) { data.valid = false; return data; }
+
     JsonObject current = doc["current"];
     data.current.temperature = current["temperature"] | 0;
     data.current.symbol = current["symbol"] | "";
@@ -30,15 +35,4 @@ WeatherData fetchWeather() {
     }
     data.valid = true;
     return data;
-}
-
-bool willRainSoon(const WeatherData &data, int hours) {
-    if (!data.valid) return false;
-    int checked = 0;
-    for (const auto &entry : data.forecast) {
-        if (checked >= hours) break;
-        if (entry.precipitationType == "rain" && entry.precipitationProbability > 0.0f) return true;
-        checked++;
-    }
-    return false;
 }
