@@ -84,3 +84,7 @@ gelangt.
 
 Noch nicht initialisiert. Bei Bedarf: `git init && git add . && git commit -m "Initial"`.
 `include/secrets.h` und `.venv-platformio/` sind bereits in `.gitignore`.
+
+---
+
+Licensed under the [MIT License](LICENSE) - Copyright (c) 2026 Stefan Koelle (https://stefankoelle.de)

@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Stefan Koelle (https://stefankoelle.de) - MIT License
 #include "weather_detail_screen.h"
 #include <M5Stack.h>
 #include "../../include/theme.h"

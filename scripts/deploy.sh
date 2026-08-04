@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Copyright (c) 2026 Stefan Koelle (https://stefankoelle.de) - MIT License
 set -euo pipefail
 cd "$(dirname "$0")/.."
 VENV_DIR=".venv-platformio"

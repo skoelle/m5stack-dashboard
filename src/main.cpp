@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Stefan Koelle (https://stefankoelle.de) - MIT License
 #include <M5Stack.h>
 #include <WiFi.h>
 #include "../include/secrets.h"
