@@ -1,0 +1,6 @@
+title: "M5Stack Dashboard"
+emoji: "🌡️"
+category: code
+subcategory: "Maker Firmware"
+status: active
+stack: [C++, Arduino, ESP32, PlatformIO, ArduinoJson]
